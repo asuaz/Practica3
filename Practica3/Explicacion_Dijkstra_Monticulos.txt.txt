@@ -1,0 +1,30 @@
+APLICACIÓN DE LOS MONTÍCULOS (MIN-HEAP) AL ALGORITMO DE DIJKSTRA
+
+1. Propósito del algoritmo de Dijkstra
+El algoritmo de Dijkstra calcula los caminos más cortos desde un nodo origen (fuente)
+hacia todos los demás nodos alcanzables en un grafo ponderado con pesos de aristas
+no negativos. En cada iteración, el algoritmo necesita seleccionar el nodo no visitado
+que posea la menor distancia estimada acumulada desde el origen para "relajar"
+(actualizar) las distancias de sus vecinos.
+
+2. Rol del montículo mínimo (Min-Heap) como cola de prioridad
+Un montículo mínimo (min-heap) permite implementar eficientemente una cola de prioridad
+donde la cima (índice 0) siempre corresponde al elemento con menor prioridad (en este
+caso, la menor distancia acumulada conocida).
+- Extraer el siguiente nodo a procesar equivale a realizar eliminarMin() / extract-min,
+  obteniendo en tiempo O(log V) el vértice más cercano aún no consolidado.
+- Cuando al revisar una arista (u -> v) con peso w se encuentra un camino más corto
+  (distancia[u] + w < distancia[v]), se actualiza la distancia de v y se inserta o
+  reubica en el montículo (usando upHeapify / inserción perezosa o actualización de
+  clave), manteniendo siempre la propiedad de ordenamiento del min-heap.
+
+3. Impacto en el rendimiento y complejidad
+Si se buscara el nodo de menor distancia recorriendo linealmente una lista o arreglo,
+encontrar el mínimo en cada uno de los V vértices tomaría O(V^2), lo cual es costoso
+en grafos dispersos o grandes. Con un min-heap binario:
+- Cada extracción del mínimo cuesta O(log V), repetida hasta V veces: O(V log V).
+- Cada actualización/inserción derivada de relajar aristas cuesta O(log V) en el peor
+  caso, sobre un máximo de E aristas: O(E log V).
+Por ello, la complejidad temporal total del algoritmo de Dijkstra con un min-heap es
+O((V + E) log V) —o simplemente O(E log V) en grafos conexos—, logrando una mejora
+sustancial frente a la búsqueda lineal en grafos con muchas aristas.
